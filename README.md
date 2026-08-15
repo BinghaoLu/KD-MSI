@@ -1,3 +1,5 @@
+
+
 # KD-MSI in pytorch
 
 Implementation of "Weakly Supervised Change Detection via Knowledge Distillation and Multiscale Sigmoid Inference" in PyTorch.[Paper Link](https://arxiv.org/abs/2403.05796)
@@ -33,7 +35,7 @@ Change detection data set with pixel-level binary labels；
 
 `label`: label maps;
 
-`list`: contains `train.txt, val.txt, test.txt`, each file records the image names (XXX.png) in the change detection dataset. It also contains `train_label.txt`, which is the image level label of training data, please run generate_cls_label.py to generate this list.
+`list`: contains `train.txt, val.txt, test.txt`, each file records the image names (XXX.png) in the change detection dataset. It also contains `train_label.txt`, which is the image level label of training data, please run generate_cls_label.py to generate this list. `inference_change_detection.py` reads `list/{domain}_label.txt` (default `list/test_label.txt`).
 
 ## Usage
 ### 1. Train siamese classification network with knowledge distillation
@@ -65,6 +67,3 @@ python3 train_change_detection.py --data_dir $your_dir --tag WHU_weakly_change_d
 ```bash
 python3 inference_change_detection.py --data_dir $your_dir --tag WHU_weakly_change_detection --scales 0.5,1.0,1.5,2.0
 ```
-
-
-
